@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-8 md:pb-28 md:pt-14">
       <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(15,91,82,.16),transparent)]" aria-hidden />
+      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(111,80,125,.16),transparent)]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-52 -left-32 -z-10 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(201,139,90,.18),transparent)]" aria-hidden />
 
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1.18fr_.82fr] lg:gap-8">
@@ -45,7 +45,7 @@ export function Hero() {
           </p>
           <Reveal delay={0.25}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Magnetic><ButtonLink href="#podbor" className="h-14 px-8 text-base">Подобрать врача</ButtonLink></Magnetic>
+              <Magnetic><ButtonLink href="#podbor" variant="lime" className="h-14 px-8 text-base">Подобрать врача</ButtonLink></Magnetic>
               <BookButton variant="ghost" className="h-14 px-7 text-base">Записаться на консультацию</BookButton>
             </div>
           </Reveal>

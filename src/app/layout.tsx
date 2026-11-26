@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     type: "website",
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/img/logo-mark.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#f6f4ef", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f7f5f9", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -41,7 +41,7 @@ function Seg<T extends string>({ label, value, onChange, items }: { label: strin
         {items.map((it) => {
           const on = it.id === value;
           return (
-            <button key={it.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(it.id)} className={cn("min-h-12 rounded-2xl border px-5 text-left transition-all duration-300", on ? "border-brand bg-brand text-white shadow-[0_10px_24px_-12px_rgba(15,91,82,.9)]" : "border-line bg-bg hover:border-brand/60")}>
+            <button key={it.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(it.id)} className={cn("min-h-12 rounded-2xl border px-5 text-left transition-all duration-300", on ? "border-brand bg-brand text-white shadow-[0_10px_24px_-12px_rgba(111,80,125,.9)]" : "border-line bg-bg hover:border-brand/60")}>
               <span className="block text-[16px] font-semibold leading-tight">{it.label}</span>
               {it.hint && <span className={cn("block text-[12.5px]", on ? "text-white/75" : "text-muted")}>{it.hint}</span>}
             </button>
@@ -76,7 +76,7 @@ export function ImplantCalculator() {
           </div>
           <div className="mt-5 flex gap-1.5" aria-hidden>
             {Array.from({ length: 16 }).map((_, i) => (
-              <m.span key={i} animate={{ backgroundColor: i < c.dots ? "#0f5b52" : "#e2ded5", scaleY: i < c.dots ? 1.25 : 1 }} transition={{ duration: 0.35, delay: i * 0.015 }} className="h-7 flex-1 rounded-md" />
+              <m.span key={i} animate={{ backgroundColor: i < c.dots ? "#6f507d" : "#e4dee9", scaleY: i < c.dots ? 1.25 : 1 }} transition={{ duration: 0.35, delay: i * 0.015 }} className="h-7 flex-1 rounded-md" />
             ))}
           </div>
         </fieldset>
@@ -101,7 +101,7 @@ export function ImplantCalculator() {
       </div>
 
       <div className="on-dark relative flex flex-col overflow-hidden rounded-[32px] bg-deep p-6 text-white sm:p-9">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(143,227,205,.25),transparent)]" aria-hidden />
+        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(169,198,232,.25),transparent)]" aria-hidden />
         <p className="eyebrow">Ваш расчёт</p>
         <p className="mt-3 font-display text-[clamp(34px,4.4vw,52px)] font-extrabold leading-none tracking-tight"><Price from={total} /></p>
         <p className="mt-2 text-sm text-white/60">Структура расчёта. Суммы даст клиника по Вашему снимку.</p>

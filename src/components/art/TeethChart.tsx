@@ -21,7 +21,7 @@ const GAP = 6;
 export const STAGE_COLOR: Record<PlanStage, { stroke: string; fill: string; label: string }> = {
   1: { stroke: "#c4553a", fill: "#f6d9d1", label: "Срочно" },
   2: { stroke: "#c98b5a", fill: "#f3e3d3", label: "Сохранить" },
-  3: { stroke: "#0f5b52", fill: "#cfe6df", label: "Восстановить" },
+  3: { stroke: "#6f507d", fill: "#e4d9ea", label: "Восстановить" },
   4: { stroke: "#4a6fa5", fill: "#dbe5f4", label: "Эстетика" },
   0: { stroke: "#7c8b87", fill: "#eceeea", label: "Наблюдаем" },
 };
@@ -63,7 +63,7 @@ export function TeethChart({ plan, active, missing = [], hover, onHover }: Props
   ];
   return (
     <svg viewBox="0 0 880 360" className="h-auto w-full" role="group" aria-label="Схема зубного ряда, пример плана лечения">
-      <path d="M60 180 H820" stroke="#13201e" strokeOpacity=".14" strokeDasharray="3 7" />
+      <path d="M60 180 H820" stroke="#1f1a26" strokeOpacity=".14" strokeDasharray="3 7" />
       {rows.map((row) =>
         layout(row.nums).map(({ n, x, w }) => {
           const k = kind(n);
@@ -101,7 +101,7 @@ export function TeethChart({ plan, active, missing = [], hover, onHover }: Props
                 </g>
               )}
               {st === 0 && <circle cx={w / 2} cy={H / 2} r="3.5" fill={c.stroke} />}
-              <text x={w / 2} y={row.up ? -52 : H + 58} textAnchor="middle" fontSize="11" fill="#5e6b68" fontFamily="var(--font-sans)" className="tnum">{n}</text>
+              <text x={w / 2} y={row.up ? -52 : H + 58} textAnchor="middle" fontSize="11" fill="#625c6b" fontFamily="var(--font-sans)" className="tnum">{n}</text>
             </g>
           );
         }),

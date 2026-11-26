@@ -9,9 +9,9 @@ import { ImplantIcon, ToothIcon, BracesIcon } from "@/components/art/Icons";
 export const metadata: Metadata = { title: "Styleguide" };
 
 const colors = [
-  ["bg", "#F6F4EF", "Фон"], ["paper", "#FFFFFF", "Карточки"], ["ink", "#13201E", "Текст"], ["muted", "#5E6B68", "Второстепенный"],
-  ["line", "#E2DED5", "Линии"], ["brand", "#0F5B52", "Акцент"], ["soft", "#DCEBE6", "Подложка"], ["warm", "#C98B5A", "Тёплый акцент"],
-  ["deep", "#072E29", "Тёмная глава"], ["mint", "#8FE3CD", "КТ-свечение"], ["alert", "#C4553A", "Срочно"],
+  ["bg", "#f7f5f9", "Фон"], ["paper", "#FFFFFF", "Карточки"], ["ink", "#1f1a26", "Текст"], ["muted", "#625c6b", "Второстепенный"],
+  ["line", "#e4dee9", "Линии"], ["brand", "#6f507d", "Акцент"], ["soft", "#ece4f0", "Подложка"], ["warm", "#C98B5A", "Тёплый акцент"],
+  ["deep", "#2b1f36", "Тёмная глава"], ["mint", "#a9c6e8", "КТ-свечение"], ["alert", "#c4553a", "Срочно"],
 ];
 
 export default function Page() {

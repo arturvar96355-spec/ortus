@@ -37,11 +37,11 @@ export function TeethRow({ variant, className }: { variant: RowVariant; classNam
       <path d="M20 150 Q260 190 500 150 V220 H20 Z" fill="#e9b8a6" opacity=".55" />
       {teeth.map((t, i) => (
         <g key={i} transform={`translate(${t.x} ${40 + t.y}) rotate(${t.rot} ${t.w / 2} ${t.h})`}>
-          <path d={`M6 0 H${t.w - 6} Q${t.w} 0 ${t.w} 12 V${t.h - 14} Q${t.w} ${t.h} ${t.w - 12} ${t.h} H12 Q0 ${t.h} 0 ${t.h - 14} V12 Q0 0 6 0 Z`} fill={t.tone} stroke="#13201e" strokeOpacity=".28" strokeWidth="2" />
+          <path d={`M6 0 H${t.w - 6} Q${t.w} 0 ${t.w} 12 V${t.h - 14} Q${t.w} ${t.h} ${t.w - 12} ${t.h} H12 Q0 ${t.h} 0 ${t.h - 14} V12 Q0 0 6 0 Z`} fill={t.tone} stroke="#1f1a26" strokeOpacity=".28" strokeWidth="2" />
           <path d={`M10 14 Q${t.w / 2} 6 ${t.w - 14} 16`} stroke="#fff" strokeOpacity=".7" strokeWidth="4" strokeLinecap="round" fill="none" />
         </g>
       ))}
-      {variant === "gap-before" && <path d="M236 70 q12 -18 24 0" stroke="#13201e" strokeOpacity=".3" strokeDasharray="4 4" fill="none" />}
+      {variant === "gap-before" && <path d="M236 70 q12 -18 24 0" stroke="#1f1a26" strokeOpacity=".3" strokeDasharray="4 4" fill="none" />}
       {showImplant && <circle cx="264" cy="200" r="0" />}
     </svg>
   );

@@ -28,7 +28,7 @@ export function BookingDialog() {
       aria-labelledby="book-title"
       onClose={() => booking.close()}
       onClick={(e) => { if (e.target === ref.current) booking.close(); }}
-      className="m-auto max-h-[92svh] w-[min(720px,calc(100vw-24px))] overflow-y-auto overscroll-contain rounded-[32px] bg-paper p-0 text-ink shadow-[0_40px_120px_-30px_rgba(7,46,41,.7)]"
+      className="m-auto max-h-[92svh] w-[min(720px,calc(100vw-24px))] overflow-y-auto overscroll-contain rounded-[32px] bg-paper p-0 text-ink shadow-[0_40px_120px_-30px_rgba(43,31,54,.7)]"
     >
       <div className="relative p-6 sm:p-10">
         <button type="button" aria-label="Закрыть" onClick={() => booking.close()} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-bg text-ink transition hover:bg-soft">

@@ -25,7 +25,7 @@ function useMounted() {
 function chip(active: boolean) {
   return cn(
     "min-h-11 rounded-full border px-4 text-[15px] font-medium transition-all duration-200 active:scale-[.97]",
-    active ? "border-brand bg-brand text-white shadow-[0_8px_20px_-10px_rgba(15,91,82,.9)]" : "border-line bg-white text-ink hover:border-brand/60",
+    active ? "border-brand bg-brand text-white shadow-[0_8px_20px_-10px_rgba(111,80,125,.9)]" : "border-line bg-white text-ink hover:border-brand/60",
   );
 }
 
@@ -95,8 +95,8 @@ export function BookingForm({ idPrefix = "bf" }: { idPrefix?: string }) {
       {sent ? (
         <m.div key="ok" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="text-center">
           <svg viewBox="0 0 80 80" className="mx-auto size-20" aria-hidden>
-            <circle cx="40" cy="40" r="34" fill="#dcebe6" />
-            <m.path d="M25 41l11 11 20-23" fill="none" stroke="#0f5b52" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.2, duration: 0.6 }} />
+            <circle cx="40" cy="40" r="34" fill="#ece4f0" />
+            <m.path d="M25 41l11 11 20-23" fill="none" stroke="#6f507d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.2, duration: 0.6 }} />
           </svg>
           <h3 className="mt-4 text-3xl">Заявка готова</h3>
           <p className="mx-auto mt-3 max-w-md text-muted">
@@ -162,7 +162,7 @@ export function BookingForm({ idPrefix = "bf" }: { idPrefix?: string }) {
 
           <div>
             <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug">
-              <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[#0f5b52]" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={!!errors.consent} />
+              <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[#6f507d]" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={!!errors.consent} />
               <span>Нажимая кнопку, Вы соглашаетесь на&nbsp;<a className="underline decoration-brand/40 underline-offset-4 hover:decoration-brand" href="/privacy/" target="_blank">обработку персональных данных</a></span>
             </label>
             {errors.consent && <p role="alert" className="mt-1.5 text-sm text-alert">{errors.consent}</p>}

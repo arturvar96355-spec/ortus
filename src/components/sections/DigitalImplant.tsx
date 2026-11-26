@@ -31,7 +31,7 @@ function StageCard({ i }: { i: number }) {
 
   return (
     <li ref={ref} className="overflow-hidden rounded-[28px] border border-white/12 bg-white/[.04]">
-      <div className="aspect-[640/520] bg-[radial-gradient(100%_80%_at_50%_0%,rgba(143,227,205,.12),transparent)]"><JawScene p={p} /></div>
+      <div className="aspect-[640/520] bg-[radial-gradient(100%_80%_at_50%_0%,rgba(169,198,232,.12),transparent)]"><JawScene p={p} /></div>
       <div className="p-6">
         <p className="font-display text-sm font-bold tracking-[.14em] text-mint">ЭТАП {String(i + 1).padStart(2, "0")}</p>
         <h3 className="mt-2 text-2xl">{s.title}</h3>
@@ -79,10 +79,10 @@ export function DigitalImplant() {
     <section id="cifrovaya-implantaciya" className="on-dark relative bg-deep text-white" aria-labelledby="di-title">
       {/* десктоп: pin + scrub */}
       <div ref={pinRef} className="scene-pin relative h-svh min-h-[640px] overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(143,227,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,205,.07) 1px,transparent 1px)", backgroundSize: "48px 48px" }} aria-hidden />
+        <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(169,198,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(169,198,232,.07) 1px,transparent 1px)", backgroundSize: "48px 48px" }} aria-hidden />
         <div className="container-x relative grid h-full items-center gap-10 pb-6 pt-24 lg:grid-cols-[1.12fr_.88fr] lg:gap-16">
           <div className="relative mx-auto w-full max-w-[760px]">
-            <div className="aspect-[640/520] max-h-[calc(100svh-150px)] w-full overflow-hidden rounded-[32px] border border-white/14 bg-[radial-gradient(100%_90%_at_50%_0%,rgba(143,227,205,.14),rgba(7,46,41,0)_70%)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.7)]">
+            <div className="aspect-[640/520] max-h-[calc(100svh-150px)] w-full overflow-hidden rounded-[32px] border border-white/14 bg-[radial-gradient(100%_90%_at_50%_0%,rgba(169,198,232,.14),rgba(43,31,54,0)_70%)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.7)]">
               <JawScene p={p} />
             </div>
             <p className="mt-3 text-[12px] text-white/50">Схематичная иллюстрация этапов, не снимок пациента</p>

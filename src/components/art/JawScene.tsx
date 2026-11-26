@@ -12,7 +12,7 @@ function useRamp(p: MotionValue<number>, a: number, b: number, from: number, to:
 }
 
 const S = 1 / 6;
-const MINT = "#8fe3cd";
+const MINT = "#a9c6e8";
 
 /**
  * Сцена «цифровая имплантация». p ∈ [0..1] — прогресс, 6 этапов по 1/6.
@@ -60,14 +60,14 @@ export function JawScene({ p }: { p: MotionValue<number> }) {
         <path d="M0 262 Q80 244 150 252 L250 258 Q320 270 390 258 L490 252 Q570 244 640 262 V520 H0 Z" fill="url(#js-trab)" />
         <path d="M0 262 Q80 244 150 252 L250 258 Q320 270 390 258 L490 252 Q570 244 640 262" fill="none" stroke="#c98b5a" strokeWidth="5" strokeOpacity=".8" strokeLinecap="round" />
         {/* лунка */}
-        <path d="M296 262 L344 262 L338 392 Q320 408 302 392 Z" fill="#072e29" fillOpacity=".7" stroke="#fff" strokeOpacity=".22" strokeDasharray="4 5" />
+        <path d="M296 262 L344 262 L338 392 Q320 408 302 392 Z" fill="#2b1f36" fillOpacity=".7" stroke="#fff" strokeOpacity=".22" strokeDasharray="4 5" />
 
         {/* соседние зубы */}
         {[{ x: 138 }, { x: 502 }].map((t) => (
           <g key={t.x} transform={`translate(${t.x} 0)`}>
             <path d="M-62 258 C-70 190 -56 120 -22 112 C0 108 6 120 0 120 C6 120 12 108 28 112 C58 120 70 190 62 258 Z" fill="#fff" fillOpacity=".92" stroke="#fff" strokeWidth="2" />
             <path d="M-40 258 C-44 300 -38 360 -26 396 M40 258 C44 300 38 360 26 396" stroke="#fff" strokeOpacity=".6" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <path d="M-36 130 Q-24 118 -6 118" stroke="#0f5b52" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" fill="none" />
+            <path d="M-36 130 Q-24 118 -6 118" stroke="#6f507d" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" fill="none" />
           </g>
         ))}
 
@@ -77,7 +77,7 @@ export function JawScene({ p }: { p: MotionValue<number> }) {
             <path d="M0 40 H640 M0 120 H640 M0 200 H640 M0 280 H640 M0 360 H640 M0 440 H640 M80 0 V520 M160 0 V520 M240 0 V520 M320 0 V520 M400 0 V520 M480 0 V520 M560 0 V520" stroke={MINT} strokeOpacity=".13" />
             <m.g style={{ y: c.y }}>
               <rect x="0" y="-70" width="640" height="70" fill="url(#js-scan)" />
-              <path d="M0 0 H640" stroke={MINT} strokeWidth="2" style={{ filter: "drop-shadow(0 0 8px #8fe3cd)" }} />
+              <path d="M0 0 H640" stroke={MINT} strokeWidth="2" style={{ filter: "drop-shadow(0 0 8px #a9c6e8)" }} />
             </m.g>
             <path d="M0 262 Q80 244 150 252 L250 258 Q320 270 390 258 L490 252 Q570 244 640 262" fill="none" stroke={MINT} strokeOpacity=".8" strokeWidth="2" />
             <path d="M296 262 L344 262 L338 392 Q320 408 302 392 Z" fill="none" stroke={MINT} strokeWidth="1.6" strokeDasharray="5 4" />
@@ -92,7 +92,7 @@ export function JawScene({ p }: { p: MotionValue<number> }) {
           <path d="M70 226 Q150 196 230 226 L410 226 Q490 196 570 226 L570 262 L70 262 Z" fill={MINT} fillOpacity=".12" stroke={MINT} strokeWidth="2" strokeDasharray="7 5" />
           <rect x="298" y="164" width="44" height="98" rx="6" fill={MINT} fillOpacity=".2" stroke={MINT} strokeWidth="2.4" />
           <path d="M310 164 V262 M330 164 V262" stroke={MINT} strokeOpacity=".6" />
-          <g fontFamily="var(--font-sans)" fontSize="13" fontWeight="600" fill="#d9fbef"><text x="320" y="150" textAnchor="middle">3D-шаблон с направляющей</text></g>
+          <g fontFamily="var(--font-sans)" fontSize="13" fontWeight="600" fill="#e6f0fb"><text x="320" y="150" textAnchor="middle">3D-шаблон с направляющей</text></g>
         </m.g>
 
         {/* варианты импланта («призраки») */}
@@ -117,7 +117,7 @@ export function JawScene({ p }: { p: MotionValue<number> }) {
             return <circle key={i} cx={x} cy={y} r="2" fill={MINT} opacity=".8" />;
           })}
           <m.g style={{ x: laserX }}>
-            <path d="M0 90 V300" stroke={MINT} strokeWidth="2" style={{ filter: "drop-shadow(0 0 10px #8fe3cd)" }} />
+            <path d="M0 90 V300" stroke={MINT} strokeWidth="2" style={{ filter: "drop-shadow(0 0 10px #a9c6e8)" }} />
             <path d="M0 90 L-70 60 M0 300 L-70 330" stroke={MINT} strokeOpacity=".45" />
           </m.g>
           <g fontFamily="var(--font-sans)" fontSize="13" fontWeight="700" fill={MINT} letterSpacing="2"><text x="22" y="34">3D-СКАН</text></g>
@@ -129,7 +129,7 @@ export function JawScene({ p }: { p: MotionValue<number> }) {
         </m.g>
         <m.g style={{ y: crownY, opacity: crownO }}>
           <path d="M262 226 C254 176 270 124 296 118 C310 116 316 124 320 126 C324 124 330 116 344 118 C370 124 386 176 378 226 C376 238 360 244 320 244 C280 244 264 238 262 226 Z" fill="#fff" fillOpacity=".95" stroke="#fff" strokeWidth="2" />
-          <path d="M276 140 Q286 128 304 126" stroke="#0f5b52" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" fill="none" />
+          <path d="M276 140 Q286 128 304 126" stroke="#6f507d" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" fill="none" />
         </m.g>
         <m.g style={{ opacity: done }}>
           <circle cx="320" cy="470" r="22" fill={MINT} fillOpacity=".15" stroke={MINT} strokeWidth="2" />

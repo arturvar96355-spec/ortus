@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f6f4ef;
+  --color-bg: #f7f5f9;
   --color-paper: #ffffff;
-  --color-ink: #13201e;
-  --color-muted: #5e6b68;
-  --color-line: #e2ded5;
-  --color-brand: #0f5b52;
-  --color-brand-2: #0b463f;
-  --color-deep: #072e29;
-  --color-soft: #dcebe6;
-  --color-mint: #8fe3cd;
+  --color-ink: #1f1a26;
+  --color-muted: #625c6b;
+  --color-line: #e4dee9;
+  --color-brand: #6f507d;
+  --color-brand-2: #573e64;
+  --color-deep: #2b1f36;
+  --color-soft: #ece4f0;
+  --color-mint: #a9c6e8;
   --color-warm: #c98b5a;
   --color-warm-soft: #f3e3d3;
+  --color-lime: #98e000;
+  --color-sky: #7ca3d0;
   --color-alert: #c4553a;
 
   --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
@@ -21,8 +23,8 @@
   --radius-card: 28px;
   --radius-xl: 36px;
 
-  --shadow-card: 0 1px 0 rgba(19, 32, 30, 0.04), 0 18px 40px -22px rgba(15, 91, 82, 0.28);
-  --shadow-lift: 0 2px 0 rgba(19, 32, 30, 0.04), 0 30px 60px -28px rgba(15, 91, 82, 0.4);
+  --shadow-card: 0 1px 0 rgba(31, 26, 38, 0.04), 0 18px 40px -22px rgba(111, 80, 125, 0.28);
+  --shadow-lift: 0 2px 0 rgba(31, 26, 38, 0.04), 0 30px 60px -28px rgba(111, 80, 125, 0.4);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -115,7 +117,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spac
   .marquee-track { animation: none; }
 }
 
-dialog::backdrop { background: rgba(7, 46, 41, .62); backdrop-filter: blur(6px); }
+dialog::backdrop { background: rgba(43, 31, 54, .62); backdrop-filter: blur(6px); }
 
 .lead { color: var(--color-muted); }
 .on-dark .lead { color: rgb(255 255 255 / .72); }

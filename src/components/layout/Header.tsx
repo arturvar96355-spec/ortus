@@ -46,25 +46,25 @@ export function Header() {
           </div>
         </div>
       </div>
-      <header className={cn("sticky top-0 z-50 transition-all duration-500", scrolled ? "bg-bg/85 shadow-[0_1px_0_rgba(19,32,30,.07)] backdrop-blur-xl" : "bg-transparent")}>
+      <header className={cn("sticky top-0 z-50 transition-all duration-500", scrolled ? "bg-bg/85 shadow-[0_1px_0_rgba(31,26,38,.07)] backdrop-blur-xl" : "bg-transparent")}>
         <div className="container-x flex h-[68px] items-center justify-between gap-6 md:h-[76px]">
           <Logo />
           <nav aria-label="Основная" className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => {
               const act = path === n.href;
               return (
-                <Link key={n.href} href={n.href} aria-current={act ? "page" : undefined} className="group relative rounded-full px-3.5 py-2 text-[15px] font-medium text-ink/80 transition-colors hover:text-brand">
+                <Link key={n.href} href={n.href} aria-current={act ? "page" : undefined} className="group relative whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium text-ink/80 transition-colors hover:text-brand">
                   {n.label}
-                  <span className={cn("absolute inset-x-3.5 bottom-1 h-[2px] origin-left rounded bg-brand transition-transform duration-300", act ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+                  <span className={cn("absolute inset-x-3 bottom-1 h-[2px] origin-left rounded bg-brand transition-transform duration-300", act ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
                 </Link>
               );
             })}
           </nav>
           <div className="flex items-center gap-3">
-            <a href={telLink(site.phoneDigits)} className="hidden items-center gap-2 text-[15px] font-semibold tnum text-ink hover:text-brand xl:flex">
+            <a href={telLink(site.phoneDigits)} className="hidden items-center gap-2 whitespace-nowrap text-[15px] font-semibold tnum text-ink hover:text-brand xl:flex">
               <Phone size={16} className="text-brand" />{site.phone}
             </a>
-            <div className="hidden sm:block"><Button className="min-h-11 px-5" onClick={() => booking.open()}>Записаться</Button></div>
+            <div className="hidden sm:block"><Button variant="lime" className="min-h-11 px-5" onClick={() => booking.open()}>Записаться</Button></div>
             <button type="button" aria-label={open ? "Закрыть меню" : "Открыть меню"} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="grid size-11 place-items-center rounded-full border border-line bg-white lg:hidden">
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>

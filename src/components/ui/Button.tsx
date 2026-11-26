@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "ghost" | "light" | "warm" | "dark";
+type Variant = "lime" | "primary" | "ghost" | "light" | "warm" | "dark";
 
 const base =
   "group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-semibold leading-none transition-[transform,background-color,color,box-shadow,border-color] duration-300 ease-out active:scale-[.98] select-none whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-[0_10px_28px_-12px_rgba(15,91,82,.8)] hover:bg-brand-2 hover:shadow-[0_16px_34px_-12px_rgba(15,91,82,.9)]",
+  lime: "bg-lime text-ink shadow-[0_10px_28px_-10px_rgba(152,224,0,.9)] hover:brightness-95",
+  primary: "bg-brand text-white shadow-[0_10px_28px_-12px_rgba(111,80,125,.8)] hover:bg-brand-2 hover:shadow-[0_16px_34px_-12px_rgba(111,80,125,.9)]",
   ghost: "border border-ink/15 bg-transparent text-ink hover:border-brand hover:text-brand",
   light: "bg-white text-brand hover:bg-soft",
   warm: "bg-warm text-white hover:bg-[#b87a49]",
