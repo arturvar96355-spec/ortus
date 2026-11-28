@@ -43,13 +43,11 @@ export function Hero() {
           <p className="word-in mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-[21px]" style={{ "--d": "0.3s" } as React.CSSProperties}>
             {tp("Стоматология в Казани с 2006 года. КТ, хирурги, ортодонты и детские врачи — в одной клинике на ул. Восход, 16")}
           </p>
-          <Reveal delay={0.25}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="word-in mt-9 flex flex-wrap items-center gap-3" style={{ "--d": "0.45s" } as React.CSSProperties}>
               <Magnetic><ButtonLink href="#podbor" variant="lime" className="h-14 px-8 text-base">Подобрать врача</ButtonLink></Magnetic>
               <BookButton variant="ghost" className="h-14 px-7 text-base">Записаться на консультацию</BookButton>
             </div>
-          </Reveal>
-          <Reveal delay={0.1} y={12}>
+          <div className="word-in" style={{ "--d": "0.55s" } as React.CSSProperties}>
             <a href={site.yandexReviews} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-4 rounded-full border border-line bg-white/80 py-2.5 pl-3 pr-6 shadow-card backdrop-blur transition hover:border-brand/50">
               <span className="flex size-11 items-center justify-center rounded-full bg-soft text-brand"><Star size={20} fill="currentColor" /></span>
               <span className="leading-tight">
@@ -57,7 +55,7 @@ export function Hero() {
                 <span className="block text-[13px] text-muted">на Яндекс Картах · «Хорошее место 2026»</span>
               </span>
             </a>
-          </Reveal>
+          </div>
         </div>
 
         <div className="relative">

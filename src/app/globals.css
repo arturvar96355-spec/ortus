@@ -68,7 +68,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spac
   white-space: normal;
   box-decoration-break: clone;
 }
-.on-dark .ph { color: #f3d3b4; background: rgba(201,139,90,.14); border-color: rgba(243,211,180,.5); }
+.on-dark .ph { color: #fbe3cb; background: rgba(43,31,54,.55); border-color: rgba(243,211,180,.5); }
 
 /* Eyebrow */
 .eyebrow { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-brand); }
