@@ -1,7 +1,7 @@
 /** Схематичная карта вокруг клиники (иллюстрация, не навигация). */
 export function MapArt() {
   return (
-    <svg viewBox="0 0 640 420" className="h-full w-full" role="img" aria-label="Схема: клиника на ул. Восход, 16 рядом с метро Яшьлек">
+    <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label="Схема: клиника на ул. Восход, 16 рядом с метро Яшьлек">
       <rect width="640" height="420" fill="#efeaf3" />
       <g stroke="#fff" strokeWidth="14" strokeLinecap="round" fill="none">
         <path d="M-10 300 C120 290 200 200 330 210 S560 120 660 130" />

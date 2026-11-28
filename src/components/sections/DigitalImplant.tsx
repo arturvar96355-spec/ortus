@@ -85,6 +85,9 @@ export function DigitalImplant() {
             <div className="aspect-[640/520] max-h-[calc(100svh-150px)] w-full overflow-hidden rounded-[32px] border border-white/14 bg-[radial-gradient(100%_90%_at_50%_0%,rgba(169,198,232,.14),rgba(43,31,54,0)_70%)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.7)]">
               <JawScene p={p} />
             </div>
+            <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/35 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur" aria-hidden>
+              <span className="tnum text-mint">{String(stage + 1).padStart(2, "0")}</span><span>{implantSteps[stage].title}</span>
+            </div>
             <p className="mt-3 text-[12px] text-white/50">Схематичная иллюстрация этапов, не снимок пациента</p>
           </div>
           <div>

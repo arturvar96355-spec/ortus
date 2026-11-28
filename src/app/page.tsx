@@ -5,6 +5,7 @@ import { DigitalImplant } from "@/components/sections/DigitalImplant";
 import { PriceSection } from "@/components/sections/PriceSection";
 import { PlanSection } from "@/components/sections/PlanSection";
 import { Directions } from "@/components/sections/Directions";
+import { Service } from "@/components/sections/Service";
 import { Painless } from "@/components/sections/Painless";
 import { DoctorsSection } from "@/components/sections/DoctorsSection";
 import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
@@ -24,6 +25,7 @@ export default function Home() {
       <PlanSection />
       <Directions />
       <Painless />
+      <Service />
       <DoctorsSection />
       <BeforeAfterSection />
       <Reviews />

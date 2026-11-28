@@ -129,3 +129,12 @@ dialog::backdrop { background: rgba(43, 31, 54, .62); backdrop-filter: blur(6px)
   .scene-pin { display: block; }
   .scene-cards { display: none; }
 }
+
+/* Подсветка карточки под курсором */
+[data-spot] { position: relative; }
+[data-spot]::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-sky) 28%, transparent), transparent 70%);
+}
+[data-spot]:hover::before { opacity: 1; }
+[data-spot] > * { position: relative; z-index: 1; }
