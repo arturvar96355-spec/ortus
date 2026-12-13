@@ -13,20 +13,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Ортус — стоматология в Казани. Сначала объясняем, потом лечим", template: "%s · Ортус, Казань" },
-  description: "Стоматология в Казани с 2006 года. КТ, хирурги, ортодонты и детские врачи — в одной клинике на ул. Восход, 16. Концепт сайта.",
+  title: { default: "Вереск — стоматология. Сначала объясняем, потом лечим", template: "%s · Вереск" },
+  description: "Демо-сайт вымышленной стоматологии «Вереск»: КТ, хирурги, ортодонты и детские врачи в одной клинике. Портфолио.",
   robots: { index: false, follow: false, nocache: true },
   openGraph: {
-    title: "Ортус — сначала объясняем, потом лечим",
-    description: "Стоматология в Казани с 2006 года. 5.0 на Яндекс Картах. Концепт сайта.",
+    title: "Вереск — сначала объясняем, потом лечим",
+    description: "Демо-сайт вымышленной стоматологии. Портфолио студии Kovagor.",
     images: [{ url: "/og.jpg", width: 1200, height: 630 }],
     locale: "ru_RU",
     type: "website",
   },
-  icons: { icon: "/img/logo-mark.png" },
+  icons: { icon: "/favicon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f5f9", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f6f4ef", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

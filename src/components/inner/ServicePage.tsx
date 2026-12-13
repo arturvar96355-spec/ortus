@@ -84,7 +84,7 @@ export function ServicePage({ page, extra }: { page: InnerPage; extra?: React.Re
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-sm text-muted">Имеются противопоказания, необходима консультация специалиста. Актуальный прайс подтвердит клиника.</p>
+            <p className="mt-3 text-sm text-muted">Имеются противопоказания, необходима консультация специалиста. Цены в демо-проекте вымышлены.</p>
           </div>
         </div>
       </Section>
@@ -98,7 +98,7 @@ export function ServicePage({ page, extra }: { page: InnerPage; extra?: React.Re
 
       {quotes.length > 0 && (
         <Section className={warm ? "bg-warm-soft" : "bg-white/50"}>
-          <SectionHead eyebrow="Пациенты пишут" title="Из отзывов на Яндекс Картах" />
+          <SectionHead eyebrow="Пациенты пишут" title="Отзывы пациентов (вымышленные)" />
           <ul className="grid gap-5 md:grid-cols-3">
             {quotes.map((q, i) => (
               <Reveal as="li" key={q.text} delay={i * 0.1}>

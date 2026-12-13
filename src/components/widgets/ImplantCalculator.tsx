@@ -10,7 +10,7 @@ import { installment, monthly, priceGroups, taxDeductionText, formatRub } from "
 import { booking } from "@/lib/bookingStore";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/Button";
-import { Ph, Txt } from "../ui/Txt";
+import { Txt } from "../ui/Txt";
 import { Price } from "../ui/Price";
 
 const COUNTS = [
@@ -30,6 +30,8 @@ const BONE = [
   { id: "no", label: "Не нужна" },
 ] as const;
 
+const STEP_TIME = ["в день обращения", "1–2 дня", "около часа", "в день операции", "на следующий день", "1–2 недели"];
+
 const implantRows = priceGroups.find((g) => g.id === "implant")!.rows;
 const rowPrice = (id: string) => implantRows.find((r) => r.id === id)?.from ?? null;
 
@@ -41,7 +43,7 @@ function Seg<T extends string>({ label, value, onChange, items }: { label: strin
         {items.map((it) => {
           const on = it.id === value;
           return (
-            <button key={it.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(it.id)} className={cn("min-h-12 rounded-2xl border px-5 text-left transition-all duration-300", on ? "border-brand bg-brand text-white shadow-[0_10px_24px_-12px_rgba(111,80,125,.9)]" : "border-line bg-bg hover:border-brand/60")}>
+            <button key={it.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(it.id)} className={cn("min-h-12 rounded-2xl border px-5 text-left transition-all duration-300", on ? "border-brand bg-brand text-white shadow-[0_10px_24px_-12px_rgba(15,91,82,.9)]" : "border-line bg-bg hover:border-brand/60")}>
               <span className="block text-[16px] font-semibold leading-tight">{it.label}</span>
               {it.hint && <span className={cn("block text-[12.5px]", on ? "text-white/75" : "text-muted")}>{it.hint}</span>}
             </button>
@@ -60,8 +62,9 @@ export function ImplantCalculator() {
 
   const c = COUNTS.find((x) => x.id === count)!;
   const base = rowPrice(type);
-  const factor = count === "1" ? 1 : count === "2-3" ? 2 : count === "4-6" ? 5 : 1;
-  const total = base == null || type === "allon4" ? base : base * factor; // заглушка: формулу уточнит клиника
+  const factor = count === "1" ? 1 : count === "2-3" ? 2 : count === "4-6" ? 5 : 8;
+  const boneAdd = bone === "yes" ? (rowPrice("bone") ?? 0) : 0;
+  const total = base == null ? null : (type === "allon4" ? base : base * factor) + boneAdd; // демо-формула
   const perMonth = monthly(total);
 
   return (
@@ -76,7 +79,7 @@ export function ImplantCalculator() {
           </div>
           <div className="mt-5 flex gap-1.5" aria-hidden>
             {Array.from({ length: 16 }).map((_, i) => (
-              <m.span key={i} animate={{ backgroundColor: i < c.dots ? "#6f507d" : "#e4dee9", scaleY: i < c.dots ? 1.25 : 1 }} transition={{ duration: 0.35, delay: i * 0.015 }} className="h-7 flex-1 rounded-md" />
+              <m.span key={i} animate={{ backgroundColor: i < c.dots ? "#0f5b52" : "#e2ded5", scaleY: i < c.dots ? 1.25 : 1 }} transition={{ duration: 0.35, delay: i * 0.015 }} className="h-7 flex-1 rounded-md" />
             ))}
           </div>
         </fieldset>
@@ -101,7 +104,7 @@ export function ImplantCalculator() {
       </div>
 
       <div className="on-dark relative flex flex-col overflow-hidden rounded-[32px] bg-deep p-6 text-white sm:p-9">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(169,198,232,.25),transparent)]" aria-hidden />
+        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(143,227,205,.25),transparent)]" aria-hidden />
         <p className="eyebrow">Ваш расчёт</p>
         <p className="mt-3 font-display text-[clamp(34px,4.4vw,52px)] font-extrabold leading-none tracking-tight"><Price from={total} /></p>
         <p className="mt-2 text-sm text-white/60">Структура расчёта. Суммы даст клиника по Вашему снимку.</p>
@@ -110,7 +113,7 @@ export function ImplantCalculator() {
           {inst && (
             <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
               <div className="mt-5 rounded-2xl bg-white/[.07] p-4 text-[15px]">
-                {perMonth != null ? <>В рассрочку: <strong className="tnum">{formatRub(perMonth)}</strong> в месяц</> : <>Платёж в месяц: <Txt>{installment.note}</Txt></>}
+                {perMonth != null ? <>В рассрочку: <strong className="tnum">{formatRub(perMonth)}</strong> в месяц</> : <>Платёж в месяц: {installment.note}</>}
               </div>
             </m.div>
           )}
@@ -125,7 +128,7 @@ export function ImplantCalculator() {
               ))}
             </ul>
           ) : (
-            <p className="text-[15.5px] text-white/80"><Txt>{`Состав для этого варианта — [уточнить у клиники]. Консультация и КТ — в день обращения.`}</Txt></p>
+            <p className="text-[15.5px] text-white/80">Состав определяется планом врача. Консультация и КТ — в день обращения.</p>
           )}
           {bone !== "no" && <p className="mt-3 text-[15px] text-white/75">Костная пластика: <Price from={rowPrice("bone")} /> {bone === "unknown" && <span className="text-white/55">— нужна ли она, решит врач по КТ</span>}</p>}
         </div>
@@ -133,7 +136,7 @@ export function ImplantCalculator() {
         <div className="mt-7">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[.12em] text-white/60">Этапы и сроки</p>
           <ol className="space-y-1.5 text-[14.5px] text-white/80">
-            {implantSteps.map((s, i) => <li key={s.title} className="flex justify-between gap-3 border-b border-white/10 pb-1.5"><span><span className="tnum mr-2 text-mint">{i + 1}</span>{s.title}</span><Ph>[срок]</Ph></li>)}
+            {implantSteps.map((s, i) => <li key={s.title} className="flex justify-between gap-3 border-b border-white/10 pb-1.5"><span><span className="tnum mr-2 text-mint">{i + 1}</span>{s.title}</span><span className="text-white/60">{STEP_TIME[i]}</span></li>)}
           </ol>
         </div>
 

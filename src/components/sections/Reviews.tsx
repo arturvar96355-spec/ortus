@@ -13,15 +13,15 @@ export function Reviews() {
   const list = reviews.slice(0, 8);
   return (
     <Section id="otzyvy">
-      <SectionHead eyebrow="Отзывы" title="Что пишут пациенты на Яндекс Картах" accent={["пациенты"]} />
+      <SectionHead eyebrow="Отзывы" title="Что пишут пациенты" accent={["пациенты"]} />
       <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-[32px] bg-brand p-8 text-white sm:p-10">
             <div className="flex items-end gap-3">
-              <span className="font-display text-[88px] font-extrabold leading-none tracking-tighter"><CountUp to={5} decimals={1} /></span>
-              <span className="mb-3 flex text-warm" role="img" aria-label="5 из 5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={20} fill="currentColor" />)}</span>
+              <span className="font-display text-[88px] font-extrabold leading-none tracking-tighter"><CountUp to={site.rating.value} decimals={1} /></span>
+              <span className="mb-3 flex text-warm" role="img" aria-label={`${site.rating.value} из 5`}>{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={20} fill="currentColor" />)}</span>
             </div>
-            <p className="mt-3 text-white/85"><CountUp to={site.rating.ratings} duration={2} /> оценки · <CountUp to={site.rating.reviews} duration={2} /> отзыва · «Хорошее место 2026»</p>
+            <p className="mt-3 text-white/85"><CountUp to={site.rating.ratings} duration={2} /> оценок · <CountUp to={site.rating.reviews} duration={2} /> отзывов</p>
           </div>
           <div className="mt-5 rounded-[28px] border border-line bg-paper p-7 shadow-card">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[.12em] text-muted">Положительные отзывы по темам</p>
@@ -50,8 +50,8 @@ export function Reviews() {
         </ul>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-4">
-        <ButtonLink href={site.yandexReviews} variant="ghost">Все {site.rating.reviews} отзывов на Яндекс Картах</ButtonLink>
-        <p className="text-sm text-muted">Цитаты перед публикацией сверим с оригиналами.</p>
+        <ButtonLink href="#zapis" variant="ghost">Записаться на консультацию</ButtonLink>
+        <p className="text-sm text-muted">Отзывы и цифры в этом проекте вымышлены.</p>
       </div>
     </Section>
   );

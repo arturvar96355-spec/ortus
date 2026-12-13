@@ -5,7 +5,7 @@ import { Reveal } from "../motion/Reveal";
 import { Section, SectionHead } from "../ui/Section";
 import { Txt } from "../ui/Txt";
 
-const quotes = ["Лечусь без страха и боли.", "Вылечили сыну два зуба, без слез."].map((t) => reviews.find((r) => r.text === t)!);
+const quotes = [...reviews.filter((r) => r.topic === "без боли"), ...reviews.filter((r) => r.topic === "дети")].slice(0, 3);
 
 export function Painless() {
   return (
@@ -31,7 +31,7 @@ export function Painless() {
           </svg>
           <ul className="relative grid gap-5 sm:grid-cols-2">
             {quotes.map((q, i) => (
-              <Reveal as="li" key={q.text} delay={i * 0.12} className={i === 1 ? "sm:mt-12" : ""}>
+              <Reveal as="li" key={q.text} delay={i * 0.12} className={i === 1 ? "sm:mt-12" : i === 2 ? "sm:col-span-2" : ""}>
                 <figure className="h-full rounded-[28px] border border-line bg-paper p-7 shadow-card">
                   <svg viewBox="0 0 40 30" className="mb-5 h-7 text-brand" fill="currentColor" aria-hidden><path d="M0 30V17C0 7 5 1 15 0v6C10 7 8 10 8 14h7v16H0zm22 0V17c0-10 5-16 15-17v6c-5 1-7 4-7 8h7v16H22z" /></svg>
                   <blockquote className="font-display text-[24px] font-bold leading-[1.2] tracking-tight">«{q.text}»</blockquote>
@@ -39,9 +39,6 @@ export function Painless() {
                 </figure>
               </Reveal>
             ))}
-            <Reveal as="li" delay={0.3} className="sm:col-span-2">
-              <div className="rounded-[28px] border border-dashed border-warm/70 bg-warm-soft/40 p-6 text-[15px] text-[#8a5a33]"><Txt>[ещё одна цитата пациента, который боялся — сверить с оригиналом]</Txt></div>
-            </Reveal>
           </ul>
         </div>
       </div>

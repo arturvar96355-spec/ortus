@@ -9,12 +9,12 @@ import { Txt } from "@/components/ui/Txt";
 import { PlanSection } from "@/components/sections/PlanSection";
 import { BookingSection } from "@/components/sections/BookingSection";
 
-export const metadata: Metadata = { title: "Цены «от»", description: "Цены «от» на одной странице, рассрочка и налоговый вычет. Концепт сайта." };
+export const metadata: Metadata = { title: "Цены «от»", description: "Цены «от» на одной странице, рассрочка и налоговый вычет. Демо-проект." };
 
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Цены" title="Все цены «от» — на одной странице" accent={["«от»"]} lead="Показываем, из чего складывается стоимость, и как можно разбить лечение на этапы. Точную сумму врач называет после осмотра и снимка. Суммы клиника добавит сама — [актуальный прайс — от клиента]" />
+      <PageHero eyebrow="Цены" title="Все цены «от» — на одной странице" accent={["«от»"]} lead="Показываем, из чего складывается стоимость, и как можно разбить лечение на этапы. Точную сумму врач называет после осмотра и снимка. Цены в этом демо вымышлены." />
 
       <Section className="pt-0 md:pt-0">
         <div className="grid gap-5 lg:grid-cols-2">

@@ -26,7 +26,7 @@ export function TrustStrip() {
         </ul>
       </div>
       <div className="container-x pb-6 text-center text-[14px] text-muted">
-        <Txt>{site.awards.join(" · ")}</Txt> <Txt>{site.awardsNote}</Txt>
+        <Txt>{site.awards.join(" · ")}</Txt>
       </div>
     </section>
   );

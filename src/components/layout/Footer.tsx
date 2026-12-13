@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <Logo light />
-            <p className="mt-5 max-w-xs text-white/70">Стоматология в Казани с {site.since} года. КТ, хирурги, ортодонты и детские врачи — в одной клинике.</p>
+            <p className="mt-5 max-w-xs text-white/70">Стоматология в Новограде с {site.since} года. КТ, хирурги, ортодонты и детские врачи — в одной клинике.</p>
             <p className="mt-6 inline-block rounded-2xl border border-white/15 px-4 py-3 text-sm text-white/85">{site.contraindications}</p>
           </div>
           <div>
@@ -26,7 +26,6 @@ export function Footer() {
             <ul className="space-y-2.5 text-white/80">
               <li><a className="tnum font-semibold text-white" href={telLink(site.phoneDigits)}>{site.phone}</a><br /><span className="text-sm"><Txt>{site.phoneNote}</Txt></span></li>
               <li><a href={site.telegramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">Telegram @{site.telegram}</a></li>
-              <li><a href={site.max} target="_blank" rel="noopener noreferrer" className="hover:text-white">MAX — бот записи</a></li>
               <li><a href={site.vk} target="_blank" rel="noopener noreferrer" className="hover:text-white">VK</a></li>
               <li><Txt>{site.whatsapp}</Txt></li>
             </ul>

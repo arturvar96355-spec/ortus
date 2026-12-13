@@ -42,11 +42,11 @@ export function Header() {
           <span>{site.address} · {site.metro}</span>
           <div className="flex items-center gap-5">
             <OpenBadge />
-            <a href={site.yandexReviews} target="_blank" rel="noopener noreferrer" className="hover:text-brand">★ 5.0 на Яндекс Картах</a>
+            <a href={site.reviewsUrl} className="hover:text-brand">★ {site.rating.value.toFixed(1)} · {site.rating.ratings} оценок (демо)</a>
           </div>
         </div>
       </div>
-      <header className={cn("sticky top-0 z-50 transition-all duration-500", scrolled ? "bg-bg/85 shadow-[0_1px_0_rgba(31,26,38,.07)] backdrop-blur-xl" : "bg-transparent")}>
+      <header className={cn("sticky top-0 z-50 transition-all duration-500", scrolled ? "bg-bg/85 shadow-[0_1px_0_rgba(19,32,30,.07)] backdrop-blur-xl" : "bg-transparent")}>
         <div className="container-x flex h-[68px] items-center justify-between gap-6 md:h-[76px]">
           <Logo />
           <nav aria-label="Основная" className="hidden items-center gap-1 lg:flex">

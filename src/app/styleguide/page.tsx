@@ -9,15 +9,15 @@ import { ImplantIcon, ToothIcon, BracesIcon } from "@/components/art/Icons";
 export const metadata: Metadata = { title: "Styleguide" };
 
 const colors = [
-  ["bg", "#f7f5f9", "Фон"], ["paper", "#FFFFFF", "Карточки"], ["ink", "#1f1a26", "Текст"], ["muted", "#625c6b", "Второстепенный"],
-  ["line", "#e4dee9", "Линии"], ["brand", "#6f507d", "Акцент"], ["soft", "#ece4f0", "Подложка"], ["warm", "#C98B5A", "Тёплый акцент"],
-  ["deep", "#2b1f36", "Тёмная глава"], ["mint", "#a9c6e8", "КТ-свечение"], ["alert", "#c4553a", "Срочно"],
+  ["bg", "#f6f4ef", "Фон"], ["paper", "#FFFFFF", "Карточки"], ["ink", "#13201e", "Текст"], ["muted", "#5e6b68", "Второстепенный"],
+  ["line", "#e2ded5", "Линии"], ["brand", "#0f5b52", "Акцент"], ["soft", "#dcebe6", "Подложка"], ["warm", "#C98B5A", "Тёплый акцент"],
+  ["deep", "#072e29", "Тёмная глава"], ["mint", "#8fe3cd", "КТ-свечение"], ["alert", "#c4553a", "Срочно"],
 ];
 
 export default function Page() {
   return (
     <div className="container-x space-y-20 py-16">
-      <header><p className="eyebrow">Дизайн-система</p><h1 className="mt-3 text-6xl">Ортус · Styleguide</h1></header>
+      <header><p className="eyebrow">Дизайн-система</p><h1 className="mt-3 text-6xl">Вереск · Styleguide</h1></header>
 
       <section><h2 className="mb-6 text-3xl">Цвета</h2>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
@@ -51,7 +51,7 @@ export default function Page() {
           <div className="on-dark rounded-[28px] bg-deep p-7 text-white"><h3 className="text-2xl">Тёмная глава</h3><p className="mt-2 text-white/70">Для сцен и подвала.</p></div>
           <div className="rounded-[28px] bg-warm-soft p-7"><h3 className="text-2xl">Тёплая (детям)</h3><p className="mt-2 text-[#6b4a2d]">Детский раздел и бейджи.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4"><span className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white">Бейдж</span><Ph>[стаж — уточнить]</Ph><Price from={null} /><Price from={24000} /></div>
+        <div className="mt-6 flex flex-wrap items-center gap-4"><span className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white">Бейдж</span><Ph>[пример заглушки]</Ph><Price from={null} /><Price from={24000} /></div>
       </section>
 
       <section><h2 className="mb-6 text-3xl">Поля формы</h2>

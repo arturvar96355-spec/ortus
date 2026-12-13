@@ -1,6 +1,6 @@
 import { initials, type Doctor } from "@/content/doctors";
 
-/** Монограмма вместо фото — [фото — от клиента]. */
+/** Монограмма вместо фото вместо фото. */
 export function Monogram({ d, className = "size-16 text-xl", rounded = "rounded-full" }: { d: Doctor; className?: string; rounded?: string }) {
   return (
     <span

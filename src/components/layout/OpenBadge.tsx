@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { site } from "@/content/site";
 
 function msk() {
-  // Казань = UTC+3
+  // Время считаем по UTC+3
   const now = new Date();
   const utc = now.getTime() + now.getTimezoneOffset() * 60000;
   return new Date(utc + 3 * 3600000);
@@ -25,7 +25,7 @@ function subscribe(cb: () => void) {
   return () => clearInterval(t);
 }
 
-/** «Открыто до 21:00» по казанскому времени. Режим — из структурированных данных сайта клиники, помечен «уточнить». */
+/** «Открыто до 21:00» — по режиму вымышленной клиники (UTC+3). */
 export function OpenBadge({ className = "" }: { className?: string }) {
   const s = useSyncExternalStore(subscribe, compute, () => "ssr");
   if (s === "ssr") return null;
@@ -37,7 +37,6 @@ export function OpenBadge({ className = "" }: { className?: string }) {
         <span className={`relative inline-flex size-2 rounded-full ${open ? "bg-emerald-500" : "bg-muted"}`} />
       </span>
       {open ? `Открыто до ${s.slice(5)}` : "Сейчас закрыто"}
-      <span className="ph !text-[11px]">[уточнить]</span>
     </span>
   );
 }

@@ -15,12 +15,12 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-8 md:pb-28 md:pt-14">
       <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(111,80,125,.16),transparent)]" aria-hidden />
+      <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(15,91,82,.16),transparent)]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-52 -left-32 -z-10 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(201,139,90,.18),transparent)]" aria-hidden />
 
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1.18fr_.82fr] lg:gap-8">
         <div>
-          <p className="eyebrow mb-6 word-in" style={{ "--d": "0s" } as React.CSSProperties}>Стоматология в Казани · с {site.since} года</p>
+          <p className="eyebrow mb-6 word-in" style={{ "--d": "0s" } as React.CSSProperties}>Стоматология в Новограде · с {site.since} года</p>
           <h1 className="text-[clamp(46px,7.1vw,104px)] font-extrabold leading-[.98] tracking-[-0.04em]" aria-label="Сначала объясняем, потом лечим">
             <span aria-hidden>
               {WORDS.map((w, i) => (
@@ -41,18 +41,18 @@ export function Hero() {
             </span>
           </h1>
           <p className="word-in mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-[21px]" style={{ "--d": "0.3s" } as React.CSSProperties}>
-            {tp("Стоматология в Казани с 2006 года. КТ, хирурги, ортодонты и детские врачи — в одной клинике на ул. Восход, 16")}
+            {tp("Стоматология в Новограде с 2012 года. КТ, хирурги, ортодонты и детские врачи — в одной клинике на ул. Сосновая, 12")}
           </p>
           <div className="word-in mt-9 flex flex-wrap items-center gap-3" style={{ "--d": "0.45s" } as React.CSSProperties}>
               <Magnetic><ButtonLink href="#podbor" variant="lime" className="h-14 px-8 text-base">Подобрать врача</ButtonLink></Magnetic>
               <BookButton variant="ghost" className="h-14 px-7 text-base">Записаться на консультацию</BookButton>
             </div>
           <div className="word-in" style={{ "--d": "0.55s" } as React.CSSProperties}>
-            <a href={site.yandexReviews} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-4 rounded-full border border-line bg-white/80 py-2.5 pl-3 pr-6 shadow-card backdrop-blur transition hover:border-brand/50">
+            <a href="#otzyvy" className="mt-10 inline-flex items-center gap-4 rounded-full border border-line bg-white/80 py-2.5 pl-3 pr-6 shadow-card backdrop-blur transition hover:border-brand/50">
               <span className="flex size-11 items-center justify-center rounded-full bg-soft text-brand"><Star size={20} fill="currentColor" /></span>
               <span className="leading-tight">
-                <span className="block font-display text-[26px] font-extrabold tracking-tight">5.0 <span className="mx-1 text-muted/50">·</span> <CountUp to={692} startOnMount duration={2.2} /> <span className="text-[15px] font-semibold text-muted">оценки</span></span>
-                <span className="block text-[13px] text-muted">на Яндекс Картах · «Хорошее место 2026»</span>
+                <span className="block font-display text-[26px] font-extrabold tracking-tight">{String(site.rating.value).replace(".", ",")} <span className="mx-1 text-muted/50">·</span> <CountUp to={site.rating.ratings} startOnMount duration={2.2} /> <span className="text-[15px] font-semibold text-muted">оценки</span></span>
+                <span className="block text-[13px] text-muted">отзывы пациентов (демо-данные)</span>
               </span>
             </a>
           </div>

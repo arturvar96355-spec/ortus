@@ -1,4 +1,4 @@
-import { Car, MapPin, Navigation, TrainFront } from "lucide-react";
+import { Car, MapPin, Phone, TrainFront } from "lucide-react";
 import { site } from "@/content/site";
 import { MapArt } from "../art/MapArt";
 import { Reveal } from "../motion/Reveal";
@@ -18,8 +18,8 @@ export function Location() {
             <Reveal as="li" delay={0.16}><span className="flex gap-4"><MapPin className="mt-1 shrink-0 text-brand" size={22} /><span><Txt>{site.hoursText}</Txt></span></span></Reveal>
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={site.routeUrl}><MapPin size={18} />Яндекс Карты</ButtonLink>
-            <ButtonLink href={site.naviUrl} variant="ghost"><Navigation size={18} />Навигатор</ButtonLink>
+            <ButtonLink href={`tel:+${site.phoneDigits}`}><Phone size={18} />Позвонить</ButtonLink>
+            <ButtonLink href="#zapis" variant="ghost">Записаться</ButtonLink>
           </div>
         </div>
         <Reveal className="min-h-[320px] overflow-hidden rounded-[36px] border border-line shadow-card"><MapArt /></Reveal>
